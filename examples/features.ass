@@ -1,0 +1,34 @@
+[Script Info]
+Title: ass2ytt feature probe
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,64,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,2,2,10,10,10,1
+Style: Loud,Arial,64,&H0000FFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,2,2,2,10,10,10,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.00,Default,,0,0,0,,plain line
+Dialogue: 0,0:00:02.00,0:00:04.00,Default,,0,0,0,,{\b1}bold words
+Dialogue: 0,0:00:04.00,0:00:06.00,Default,,0,0,0,,{\i1}italic words
+Dialogue: 0,0:00:06.00,0:00:08.00,Default,,0,0,0,,{\u1}underlined words
+Dialogue: 0,0:00:08.00,0:00:10.00,Default,,0,0,0,,{\c&H0000FF&}red text
+Dialogue: 0,0:00:10.00,0:00:12.00,Default,,0,0,0,,{\fs128}double size
+Dialogue: 0,0:00:12.00,0:00:14.00,Default,,0,0,0,,{\3c&HFF0000&}blue outline
+Dialogue: 0,0:00:14.00,0:00:16.00,Default,,0,0,0,,{\pos(480,300)}positioned
+Dialogue: 0,0:00:16.00,0:00:18.00,Default,,0,0,0,,{\an8}top aligned
+Dialogue: 0,0:00:18.00,0:00:20.00,Default,,0,0,0,,{\fad(500,500)}fading
+Dialogue: 0,0:00:20.00,0:00:22.00,Default,,0,0,0,,{\move(200,900,1700,900)}moving
+Dialogue: 0,0:00:22.00,0:00:24.00,Default,,0,0,0,,{\k50}ka{\k50}ra{\k50}o{\k50}ke
+Dialogue: 0,0:00:24.00,0:00:26.00,Default,,0,0,0,,{\1a&H80&}half transparent
+Dialogue: 0,0:00:26.00,0:00:28.00,Default,,0,0,0,,{\fnComic Sans MS}font change
+Dialogue: 0,0:00:28.00,0:00:30.00,Default,,0,0,0,,first\Nsecond line
+Dialogue: 0,0:00:30.00,0:00:32.00,Loud,,0,0,0,,style level bold yellow
+Dialogue: 0,0:00:32.00,0:00:34.00,Default,,0,0,0,,{\t(0,1000,\c&H00FF00&)}colour animation
+Dialogue: 0,0:00:34.00,0:00:36.00,Default,,0,0,0,,{\frz30}rotated
+Dialogue: 0,0:00:36.00,0:00:38.00,Default,,0,0,0,,{\blur5}blurred

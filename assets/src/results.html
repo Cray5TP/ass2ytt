@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:940px;padding:44px 64px}
+h2{font:800 34px/1.1 Inter;letter-spacing:-.03em;margin:12px 0 6px}
+h2 em{font-style:normal;color:var(--sonnet)}
+.sub{font:400 16px/1.4 Inter;color:var(--text-secondary);margin-bottom:18px}
+table{width:100%;border-collapse:collapse;position:relative}
+th{font:600 13px 'JetBrains Mono';color:var(--text-secondary);text-align:left;padding:8px 14px;border-bottom:1px solid var(--line)}
+th.c,td.y,td.n{text-align:center;width:190px}
+td{font:500 16px Inter;padding:5px 14px;border-bottom:1px solid #1f1f1f}
+td.tg{color:var(--text-secondary);font-size:14px;width:150px}
+td.y{color:var(--haiku);font-weight:800;font-size:19px} td.n{color:#d9534f;font-weight:800;font-size:19px}
+tr.tot td{border-bottom:none;padding-top:12px;font:700 20px 'JetBrains Mono'}
+.foot{margin-top:14px}
+</style></head><body><div class="frame">
+<div class="eyebrow">19 planted cues &middot; 17 scored features &middot; srv3 output inspected</div>
+<h2>Built-in fallback keeps <em>13 of 17</em>, YTSubConverter keeps <em>17 of 17</em></h2>
+<div class="sub">&#10003; = the attribute is present in the generated .ytt XML (not a render on YouTube).</div>
+<table><tr><th>feature</th><th>ASS</th><th class="c">pure-Python fallback</th><th class="c">YTSubConverter</th></tr>
+<tr><td>timing 0-2 s within 50 ms</td><td class="mono tg">Dialogue times</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+<tr><td>bold</td><td class="mono tg">&#92;b1</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+<tr><td>italic</td><td class="mono tg">&#92;i1</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+<tr><td>underline</td><td class="mono tg">&#92;u1</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+<tr><td>text colour</td><td class="mono tg">&#92;c</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+<tr><td>relative font size</td><td class="mono tg">&#92;fs</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+<tr><td>outline colour</td><td class="mono tg">&#92;3c</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+<tr><td>absolute position</td><td class="mono tg">&#92;pos</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+<tr><td>alignment (top)</td><td class="mono tg">&#92;an8</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+<tr><td>text transparency</td><td class="mono tg">&#92;1a</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+<tr><td>font family</td><td class="mono tg">&#92;fn</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+<tr><td>line break</td><td class="mono tg">&#92;N</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+<tr><td>style-level bold + colour</td><td class="mono tg">Style:</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+<tr><td>fade in/out</td><td class="mono tg">&#92;fad</td><td class="n">&#10007;</td><td class="y">&#10003;</td></tr>
+<tr><td>move</td><td class="mono tg">&#92;move</td><td class="n">&#10007;</td><td class="y">&#10003;</td></tr>
+<tr><td>karaoke</td><td class="mono tg">&#92;k</td><td class="n">&#10007;</td><td class="y">&#10003;</td></tr>
+<tr><td>colour animation</td><td class="mono tg">&#92;t</td><td class="n">&#10007;</td><td class="y">&#10003;</td></tr>
+<tr class="tot"><td>survived</td><td></td><td class="y">13 / 17</td><td class="y">17 / 17</td></tr></table>
+<div class="foot">Also planted, not scored (srv3 has no equivalent): <span class="mono">&#92;frz</span> rotation, <span class="mono">&#92;blur</span>. Text of all 19 cues kept by both. &middot; python analysis/features.py</div>
+</div></body></html>
