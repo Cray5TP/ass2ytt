@@ -20,6 +20,12 @@
 
 <p align="center"><img src="assets/results.png" alt="기능 생존 표: 내장 대체 13/17, YTSubConverter 17/17" width="860"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+왼쪽은 번들된 ASS 기능 시험 파일의 대사 줄과 덧씌움 태그, 오른쪽은 같은 파일에 `ass2ytt`(내장 대체 엔진)를 돌린 실제 YouTube 꾸밈 자막 XML이에요. `python analysis/before_after.py`로 다시 만들 수 있어요.
+
 ## 🤔 왜 만들었나요
 
 유튜브는 색·위치·페이드·가라오케가 들어가는 꾸밈 자막 형식(.ytt / srv3)을 받지만, 보통 자막 편집기로는 만들 수 없어요. 보통은 Aegisub(.ass)로 만들고 [YTSubConverter](https://github.com/arcusmaximus/YTSubConverter)로 바꿔요. `ass2ytt`는 이 도구를 스크립트·CI에서 쓰기 좋게 감싸고(실행마다 그림자 설정, 입력 검사, 분명한 오류 메시지), 바이너리를 못 쓰는 곳에서도 쓸 만한 결과를 주는 작은 순수 파이썬 대체 엔진을 더했어요.

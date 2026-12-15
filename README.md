@@ -20,6 +20,12 @@
 
 <p align="center"><img src="assets/results.png" alt="Feature survival table: fallback 13 of 17, YTSubConverter 17 of 17" width="860"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: the dialogue lines of the bundled ASS feature file with their override tags. Right: the real `ass2ytt` output (fallback engine) for the same file, as YouTube styled-subtitle XML. Regenerate with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 YouTube accepts a styled subtitle format (.ytt / srv3) with colours, positions, fades and karaoke, but you cannot author it in a normal subtitle editor. The usual route is Aegisub (.ass) plus [YTSubConverter](https://github.com/arcusmaximus/YTSubConverter). `ass2ytt` wraps that tool so it works from a script or CI (per-run shadow settings, input checks, clear errors), and adds a small pure-Python fallback so you still get *something* usable where the binary cannot run.
