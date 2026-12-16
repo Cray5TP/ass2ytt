@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="ass2ytt: Aegisub .ass를 유튜브 꾸밈 자막 .ytt로" width="860"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="ass2ytt: Aegisub .ass를 유튜브 꾸밈 자막 .ytt로" width="860"></p>
 
 <p align="center">
 <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-blue">
@@ -18,11 +18,11 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#️-동작-방식">⚙️ 동작 방식</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="기능 생존 표: 내장 대체 13/17, YTSubConverter 17/17" width="860"></p>
+<p align="center"><img src="assets/results.ko.png" alt="기능 생존 표: 내장 대체 13/17, YTSubConverter 17/17" width="860"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="Before and after" width="100%"></p>
 
 왼쪽은 번들된 ASS 기능 시험 파일의 대사 줄과 덧씌움 태그, 오른쪽은 같은 파일에 `ass2ytt`(내장 대체 엔진)를 돌린 실제 YouTube 꾸밈 자막 XML이에요. `python analysis/before_after.py`로 다시 만들 수 있어요.
 
@@ -62,7 +62,7 @@ data = ass2ytt.convert(open("captions.ass", encoding="utf-8-sig").read(), engine
 
 ## 📊 결과
 
-<p align="center"><img src="assets/results.png" width="640"><br><sub><b>그림 1</b> 일부러 넣은 기능 17개: fallback 13개, converter 17개(위 그림과 같아요)</sub></p>
+<p align="center"><img src="assets/results.ko.png" width="640"><br><sub><b>그림 1</b> 일부러 넣은 기능 17개: fallback 13개, converter 17개(위 그림과 같아요)</sub></p>
 
 측정 방법(`python analysis/features.py`, 원본 수치는 `analysis/results.json`): `examples/features.ass`에 19줄이 있고, 줄마다 ASS 기능 하나를 심었어요. 두 엔진으로 변환한 뒤, 만들어진 srv3 XML에서 해당 속성(`b="1"`, `fc="#FF0000"`, 25% / 28% 근처의 `wp` 위치 등)이 있는지 검사기로 확인했어요. 17개 기능만 점수에 넣었고, `\frz`·`\blur`는 srv3에 대응 항목이 없어 뺐어요. 19줄의 글자는 두 엔진 모두 그대로 남았어요.
 
