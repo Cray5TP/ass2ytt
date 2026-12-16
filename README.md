@@ -20,6 +20,10 @@
 
 <p align="center"><img src="assets/results.png" alt="Feature survival table: fallback 13 of 17, YTSubConverter 17 of 17" width="860"></p>
 
+## 🌱 New here?
+
+YouTube can show fancy subtitles: coloured words, subtitles at chosen spots on the screen, fades, karaoke-style highlighting. But you cannot make that format by hand in an ordinary subtitle editor. The usual way is to write the subtitles in a free editor called Aegisub and then convert them with another tool. This repo makes that conversion easy to run from a script, and it also has a small built-in backup converter for when the other tool is missing. The headline "13 of 17" is a score on a test file with 17 effects: the built-in backup keeps 13 of them, and the full converter keeps all 17.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -75,6 +79,8 @@ How it was measured (`python analysis/features.py`, raw numbers in `analysis/res
 
 Timings are noisy on a desktop: across four runs today the converter took 471 to 741 ms for the 19-cue file, and the fallback's 1000-cue time ranged 31 to 275 ms. Read them as "about a millisecond versus about half a second". The converter's time is mostly process start-up (1000 cues cost only about 0.05-0.1 s more).
 
+**How to read the numbers:** for "features surviving", higher is better: 17 / 17 means every effect we planted came through, and each missing one (the fallback loses fades, moves, karaoke and `\t` animation) means the text is still there but that effect is gone. For the times, lower is better, but both are far below what you would notice for one subtitle file: about a millisecond (fallback) versus about half a second (converter, mostly the time to start the program).
+
 Both engines produce the same bytes when run twice on the same input (checked in `results.json`).
 
 ## ⚙️ How it works
@@ -90,6 +96,28 @@ Both engines produce the same bytes when run twice on the same input (checked in
 - Only one YTSubConverter Windows build was tested (its exact version number is unknown to me). Running the binary on Linux or macOS is untested.
 - One synthetic test file (19 cues); real caption files with many overlapping styles may behave differently.
 - Not a subtitle editor: write the ASS in Aegisub first.
+
+## 📖 Words used here
+
+- **Subtitle / caption:** the text shown at the bottom of a video while people speak.
+- **Aegisub / `.ass`:** Aegisub is a free subtitle editor. `.ass` is its file format, which can store colours, positions and effects.
+- **`.ytt` / srv3:** the styled subtitle format that YouTube accepts. `.ytt` is the file, srv3 is the format inside it (XML, a text format with tags).
+- **CLI (command line):** a tool you run by typing a command in a terminal window.
+- **Python package:** a program you can also call from your own Python code with `import`.
+- **CI:** a service that runs your checks automatically every time you change the code.
+- **YTSubConverter:** a separate free program by someone else that does the full conversion. It is not included here; you download it yourself.
+- **Binary:** a ready-to-run program file (like an `.exe`) as opposed to source code.
+- **Fallback (pure Python):** a simpler backup converter written only in Python, so it needs nothing else installed. It handles fewer effects.
+- **Dependencies:** other programs a tool needs installed first. "None" means it runs by itself.
+- **Override tags:** short codes inside a subtitle line, such as `\fad` or `\pos`, that change one effect for that line.
+- **`\fad`, `\move`, `\k`, `\t`, `\pos`, `\an`, `\frz`, `\blur`:** override tags for fade in/out, moving text, karaoke highlight, animating over time, exact position, alignment on screen, rotation and blur.
+- **Karaoke:** highlighting each word as it is sung or spoken.
+- **Cue:** one subtitle line with its start and end time.
+- **XML:** a text format where data is wrapped in tags such as `<p>...</p>`.
+- **ms (millisecond) / median:** a thousandth of a second; the middle value of several runs, which ignores a few unusually slow ones.
+- **MiB:** a size unit, about one million bytes.
+- **PATH / environment variable:** `PATH` is the list of folders where your computer looks for programs. An environment variable is a named setting such as `ASS2YTT_CONVERTER`.
+- **MIT:** a licence that lets you use and change the code freely.
 
 ## ⭐ If this helped
 
